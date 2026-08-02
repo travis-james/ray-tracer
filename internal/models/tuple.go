@@ -77,3 +77,7 @@ func (t Tuple) Multiply(f float64) Tuple {
 func (t Tuple) Divide(f float64) Tuple {
 	return Tuple{t.X / f, t.Y / f, t.Z / f, t.W / f}
 }
+
+func (t Tuple) Magnitude() float64 {
+	return math.Sqrt((t.X * t.X) + (t.Y * t.Y) + (t.Z * t.Z) + (t.W * t.W))
+}

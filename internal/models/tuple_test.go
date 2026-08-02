@@ -1,6 +1,10 @@
 package models
 
-import "testing"
+import (
+	"fmt"
+	"math"
+	"testing"
+)
 
 func TestTupleIsVectorOrPoint(t *testing.T) {
 	tests := []struct {
@@ -107,5 +111,38 @@ func TestDivide(t *testing.T) {
 
 	if !got.Equals(expected) {
 		t.Fatalf("got: %+v, expected: %+v", got, expected)
+	}
+}
+
+func TestMagnitude(t *testing.T) {
+	tests := []struct {
+		v        Tuple
+		expected float64
+	}{
+		{
+			v:        Vector(0, 1, 0),
+			expected: 1,
+		},
+		{
+			v:        Vector(0, 0, 1),
+			expected: 1,
+		},
+		{
+			v:        Vector(1, 2, 3),
+			expected: math.Sqrt(14),
+		},
+		{
+			v:        Vector(-1, -2, -3),
+			expected: math.Sqrt(14),
+		},
+	}
+
+	for i, test := range tests {
+		t.Run(fmt.Sprintf("%d", i), func(t *testing.T) {
+			got := test.v.Magnitude()
+			if got != test.expected {
+				t.Fatalf("got: %f, expected: %f", got, test.expected)
+			}
+		})
 	}
 }
