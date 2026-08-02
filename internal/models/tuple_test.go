@@ -186,3 +186,20 @@ func TestDotProduct(t *testing.T) {
 		t.Fatalf("got: %f, expected: %f", got, expected)
 	}
 }
+
+func TestCrossProduct(t *testing.T) {
+	var (
+		v1       = Vector(1, 2, 3)
+		v2       = Vector(2, 3, 4)
+		expected = Vector(-1, 2, -1)
+	)
+	got := v1.CrossProduct(v2)
+	if !got.Equals(expected) {
+		t.Fatalf("v1xv2 got: %+v, expected: %+v", got, expected)
+	}
+	expected = Vector(1, -2, 1)
+	got = v2.CrossProduct(v1)
+	if !got.Equals(expected) {
+		t.Fatalf("v2xv1 got: %+v, expected: %+v", got, expected)
+	}
+}
