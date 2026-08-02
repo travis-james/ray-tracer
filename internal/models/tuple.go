@@ -50,10 +50,22 @@ func (t Tuple) Add(ot Tuple) Tuple {
 }
 
 func (t Tuple) Subtract(ot Tuple) Tuple {
+	if t.IsVector() && !ot.IsVector() {
+		log.Printf("WARNING: adding two points: %+v + %+v", t, ot)
+	}
 	return Tuple{
 		X: t.X - ot.X,
 		Y: t.Y - ot.Y,
 		Z: t.Z - ot.Z,
 		W: t.W - ot.W,
+	}
+}
+
+func (t Tuple) Negate() Tuple {
+	return Tuple{
+		X: -t.X,
+		Y: -t.Y,
+		Z: -t.Z,
+		W: t.W,
 	}
 }

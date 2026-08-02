@@ -79,3 +79,13 @@ func TestSubtract(t *testing.T) {
 		}
 	}
 }
+
+func TestNegate(t *testing.T) {
+	tup := Tuple{1, -2, 3, -4}
+	expected := Tuple{-1, 2, -3, -4}
+	got := tup.Negate()
+
+	if !got.Equals(expected) {
+		t.Fatalf("got: %+v, expected: %+v", got, expected)
+	}
+}
