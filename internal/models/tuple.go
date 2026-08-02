@@ -84,5 +84,15 @@ func (t Tuple) Magnitude() float64 {
 
 func (t Tuple) Normalize() Tuple {
 	mag := t.Magnitude()
+	if mag == 0 {
+		log.Printf("WARNING: magnitude is zero, divide by zero error incoming...")
+	}
 	return Vector(t.X/mag, t.Y/mag, t.Z/mag)
+}
+
+func (t Tuple) DotProduct(ot Tuple) float64 {
+	return t.X*ot.X +
+		t.Y*ot.Y +
+		t.Z*ot.Z +
+		t.W*ot.Z
 }

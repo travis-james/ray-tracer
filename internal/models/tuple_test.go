@@ -174,3 +174,15 @@ func TestNormalize(t *testing.T) {
 		})
 	}
 }
+
+func TestDotProduct(t *testing.T) {
+	var (
+		v1               = Vector(1, 2, 3)
+		v2               = Vector(2, 3, 4)
+		expected float64 = 20
+	)
+	got := v1.DotProduct(v2)
+	if got != expected {
+		t.Fatalf("got: %f, expected: %f", got, expected)
+	}
+}
