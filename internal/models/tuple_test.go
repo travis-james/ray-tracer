@@ -146,3 +146,31 @@ func TestMagnitude(t *testing.T) {
 		})
 	}
 }
+
+func TestNormalize(t *testing.T) {
+	tests := []struct {
+		v        Tuple
+		expected Tuple
+	}{
+		{
+			v:        Vector(4, 0, 0),
+			expected: Vector(1, 0, 0),
+		},
+		{
+			v:        Vector(1, 2, 3),
+			expected: Vector(1/math.Sqrt(14), 2/math.Sqrt(14), 3/math.Sqrt(14)),
+		},
+		{
+			v:        Vector(4, 0, 0),
+			expected: Vector(1, 0, 0),
+		},
+	}
+	for i, test := range tests {
+		t.Run(fmt.Sprintf("%d", i), func(t *testing.T) {
+			got := test.v.Normalize()
+			if !got.Equals(test.expected) {
+				t.Fatalf("got: %+v, expected: %+v", got, test.expected)
+			}
+		})
+	}
+}
