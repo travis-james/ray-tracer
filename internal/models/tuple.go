@@ -1,12 +1,44 @@
 package models
 
+import "math"
+
 type Tuple struct {
-	X float32
-	Y float32
-	Z float32
-	W float32
+	X float64
+	Y float64
+	Z float64
+	W float64
 }
 
-func (t Tuple) isVector() bool {
+const EPSILON float64 = 0.00001
+
+func Point(x, y, z float64) Tuple {
+	return Tuple{x, y, z, 1}
+}
+
+func Vector(x, y, z float64) Tuple {
+	return Tuple{x, y, z, 0}
+}
+
+func (t Tuple) Equals(ot Tuple) bool {
+	return floatsAreEqual(t.X, ot.X) &&
+		floatsAreEqual(t.Y, ot.Y) &&
+		floatsAreEqual(t.Z, ot.Z) &&
+		floatsAreEqual(t.W, ot.W)
+}
+
+func floatsAreEqual(a, b float64) bool {
+	return math.Abs(a-b) < EPSILON
+}
+
+func (t Tuple) IsVector() bool {
 	return t.W == 0.0
+}
+
+func (t Tuple) Add(ot Tuple) Tuple {
+	return Tuple{
+		X: t.X + ot.X,
+		Y: t.Y + ot.Y,
+		Z: t.Z + ot.Z,
+		W: t.W + ot.W,
+	}
 }
