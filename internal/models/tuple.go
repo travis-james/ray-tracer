@@ -1,6 +1,9 @@
 package models
 
-import "math"
+import (
+	"log"
+	"math"
+)
 
 type Tuple struct {
 	X float64
@@ -35,10 +38,22 @@ func (t Tuple) IsVector() bool {
 }
 
 func (t Tuple) Add(ot Tuple) Tuple {
+	if t.W == 1 && ot.W == 1 {
+		log.Printf("WARNING: adding two points: %+v + %+v", t, ot)
+	}
 	return Tuple{
 		X: t.X + ot.X,
 		Y: t.Y + ot.Y,
 		Z: t.Z + ot.Z,
 		W: t.W + ot.W,
+	}
+}
+
+func (t Tuple) Subtract(ot Tuple) Tuple {
+	return Tuple{
+		X: t.X - ot.X,
+		Y: t.Y - ot.Y,
+		Z: t.Z - ot.Z,
+		W: t.W - ot.W,
 	}
 }

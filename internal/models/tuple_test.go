@@ -28,19 +28,54 @@ func TestTupleIsVectorOrPoint(t *testing.T) {
 		t.Run(test.testName, func(t *testing.T) {
 			got := test.tuple.IsVector()
 			if got != test.expected {
-				t.Fatalf("got: %v, expected: %v", got, test.expected)
+				t.Fatalf("got: %+v, expected: %+v", got, test.expected)
 			}
 		})
 	}
 }
 
-func TestAddTuple(t *testing.T) {
+func TestAdd(t *testing.T) {
 	p := Point(3, -2, 5)
 	v := Vector(-2, 3, 1)
 	expected := Tuple{1, 1, 6, 1}
 	got := p.Add(v)
 
 	if !got.Equals(expected) {
-		t.Fatalf("got: %v, expected: %v", got, expected)
+		t.Fatalf("got: %+v, expected: %+v", got, expected)
+	}
+}
+
+func TestSubtract(t *testing.T) {
+	tests := []struct {
+		testName string
+		t1       Tuple
+		t2       Tuple
+		expected Tuple
+	}{
+		{
+			testName: "subtracting two points",
+			t1:       Point(3, 2, 1),
+			t2:       Point(5, 6, 7),
+			expected: Vector(-2, -4, -6),
+		},
+		{
+			testName: "subtracting a vector from a point",
+			t1:       Point(3, 2, 1),
+			t2:       Vector(5, 6, 7),
+			expected: Point(-2, -4, -6),
+		},
+		{
+			testName: "subtracting two vectors",
+			t1:       Vector(3, 2, 1),
+			t2:       Vector(5, 6, 7),
+			expected: Vector(-2, -4, -6),
+		},
+	}
+
+	for _, test := range tests {
+		got := test.t1.Subtract(test.t2)
+		if !got.Equals(test.expected) {
+			t.Fatalf("got: %+v, expected: %+v", got, test.expected)
+		}
 	}
 }
