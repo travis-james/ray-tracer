@@ -82,8 +82,28 @@ func TestSubtract(t *testing.T) {
 
 func TestNegate(t *testing.T) {
 	tup := Tuple{1, -2, 3, -4}
-	expected := Tuple{-1, 2, -3, -4}
+	expected := Tuple{-1, 2, -3, 4}
 	got := tup.Negate()
+
+	if !got.Equals(expected) {
+		t.Fatalf("got: %+v, expected: %+v", got, expected)
+	}
+}
+
+func TestMultiply(t *testing.T) {
+	tup := Tuple{1, -2, 3, -4}
+	expected := Tuple{3.5, -7, 10.5, -14}
+	got := tup.Multiply(3.5)
+
+	if !got.Equals(expected) {
+		t.Fatalf("got: %+v, expected: %+v", got, expected)
+	}
+}
+
+func TestDivide(t *testing.T) {
+	tup := Tuple{1, -2, 3, -4}
+	expected := Tuple{0.5, -1, 1.5, -2}
+	got := tup.Divide(2)
 
 	if !got.Equals(expected) {
 		t.Fatalf("got: %+v, expected: %+v", got, expected)

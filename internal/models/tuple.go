@@ -66,6 +66,14 @@ func (t Tuple) Negate() Tuple {
 		X: -t.X,
 		Y: -t.Y,
 		Z: -t.Z,
-		W: t.W,
+		W: -t.W,
 	}
+}
+
+func (t Tuple) Multiply(f float64) Tuple {
+	return Tuple{t.X * f, t.Y * f, t.Z * f, t.W * f}
+}
+
+func (t Tuple) Divide(f float64) Tuple {
+	return Tuple{t.X / f, t.Y / f, t.Z / f, t.W / f}
 }
