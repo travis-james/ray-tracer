@@ -3,27 +3,27 @@ package main
 import (
 	"fmt"
 
-	models "github.com/travis-james/ray-tracer/internal/models/tuple"
+	"github.com/travis-james/ray-tracer/internal/models/tuple"
 )
 
 type Projectile struct {
-	Position models.Tuple // Point
-	Velocity models.Tuple // Vector
+	Position tuple.Tuple // Point
+	Velocity tuple.Tuple // Vector
 }
 
 type Environment struct {
-	Gravity models.Tuple // Vector
-	Wind    models.Tuple // Vector
+	Gravity tuple.Tuple // Vector
+	Wind    tuple.Tuple // Vector
 }
 
 func main() {
 	p := Projectile{
-		Position: models.Point(0, 1, 0),
-		Velocity: models.Vector(1, 1, 0).Normalize(),
+		Position: tuple.Point(0, 1, 0),
+		Velocity: tuple.Vector(1, 1, 0).Normalize(),
 	}
 	e := Environment{
-		Gravity: models.Vector(0, -0.1, 0),
-		Wind:    models.Vector(-0.01, 0, 0),
+		Gravity: tuple.Vector(0, -0.1, 0),
+		Wind:    tuple.Vector(-0.01, 0, 0),
 	}
 
 	for p.Position.Y > 0 {

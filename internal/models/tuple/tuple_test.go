@@ -1,4 +1,4 @@
-package models
+package tuple
 
 import (
 	"fmt"

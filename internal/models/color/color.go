@@ -1,4 +1,4 @@
-package models
+package color
 
 import "github.com/travis-james/ray-tracer/internal/utils"
 
