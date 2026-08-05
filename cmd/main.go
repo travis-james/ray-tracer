@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	models "github.com/travis-james/ray-tracer/internal/models/tuples"
+	models "github.com/travis-james/ray-tracer/internal/models/tuple"
 )
 
 type Projectile struct {

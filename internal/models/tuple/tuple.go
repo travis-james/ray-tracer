@@ -3,6 +3,8 @@ package models
 import (
 	"log"
 	"math"
+
+	utils "github.com/travis-james/ray-tracer/internal/utils"
 )
 
 type Tuple struct {
@@ -11,8 +13,6 @@ type Tuple struct {
 	Z float64
 	W float64
 }
-
-const EPSILON float64 = 0.00001
 
 func Point(x, y, z float64) Tuple {
 	return Tuple{x, y, z, 1}
@@ -23,14 +23,10 @@ func Vector(x, y, z float64) Tuple {
 }
 
 func (a Tuple) Equals(ot Tuple) bool {
-	return floatsAreEqual(a.X, ot.X) &&
-		floatsAreEqual(a.Y, ot.Y) &&
-		floatsAreEqual(a.Z, ot.Z) &&
-		floatsAreEqual(a.W, ot.W)
-}
-
-func floatsAreEqual(a, b float64) bool {
-	return math.Abs(a-b) < EPSILON
+	return utils.FloatsAreEqual(a.X, ot.X) &&
+		utils.FloatsAreEqual(a.Y, ot.Y) &&
+		utils.FloatsAreEqual(a.Z, ot.Z) &&
+		utils.FloatsAreEqual(a.W, ot.W)
 }
 
 func (a Tuple) IsVector() bool {
