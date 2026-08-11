@@ -37,3 +37,33 @@ func TestWritePixel(t *testing.T) {
 		t.Fatalf("got: %+v, expected: %+v", got, col)
 	}
 }
+
+func TestCreateHeader(t *testing.T) {
+	c := NewCanvas(5, 3)
+	expected := "P3\n5 3\n255\n"
+	got := c.createHeader()
+	if got != expected {
+		t.Fatalf("got: %v\nexpected: %v", got, expected)
+	}
+}
+
+func TestCreatePPMPixelData(t *testing.T) {
+	c := NewCanvas(5, 3)
+	var (
+		c1 = color.Color{Red: 1.5, Green: 0, Blue: 0}
+		c2 = color.Color{Red: 0, Green: 0.5, Blue: 0}
+		c3 = color.Color{Red: -0.5, Green: 0, Blue: 1}
+	)
+	c.WritePixel(0, 0, c1)
+	c.WritePixel(2, 1, c2)
+	c.WritePixel(4, 2, c3)
+
+	expected := `255 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 128 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 255`
+
+	got := c.createPPMPixelData()
+	if got != expected {
+		t.Fatalf("got: %v\nexpected: %v", got, expected)
+	}
+}

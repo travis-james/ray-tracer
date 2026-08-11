@@ -1,6 +1,7 @@
 package canvas
 
 import (
+	"fmt"
 	"log"
 
 	"github.com/travis-james/ray-tracer/internal/models/color"
@@ -33,4 +34,26 @@ func (c *Canvas) WritePixel(x, y int, d color.Color) {
 		return
 	}
 	c.Pixels[y][x] = d
+}
+
+func (c Canvas) CanvasToPPM(fileName string) (string, error) {
+	header := c.createHeader()
+
+	return header, nil
+}
+
+func (c Canvas) createHeader() string {
+	return fmt.Sprintf("P3\n%d %d\n255\n", c.Width, c.Height)
+}
+
+func (c Canvas) createPPMPixelData() string {
+	var retval string
+	for i := range c.Height {
+		for j := range c.Width {
+			if j == 0 {
+				retval += fmt.Sprintf("%d %d %d", c.Pixels[i][j])
+			}
+		}
+	}
+	return retval
 }
