@@ -60,10 +60,11 @@ func TestCreatePPMPixelData(t *testing.T) {
 
 	expected := `255 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 0 0 0 0 0 0 0 128 0 0 0 0 0 0 0
-0 0 0 0 0 0 0 0 0 0 0 0 0 0 255`
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 255
+`
 
 	got := c.createPPMPixelData()
 	if got != expected {
-		t.Fatalf("got: %v\nexpected: %v", got, expected)
+		t.Fatalf("got: %q\nexpected: %q", got, expected)
 	}
 }

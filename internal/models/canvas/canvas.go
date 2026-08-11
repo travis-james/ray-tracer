@@ -3,6 +3,7 @@ package canvas
 import (
 	"fmt"
 	"log"
+	"strings"
 
 	"github.com/travis-james/ray-tracer/internal/models/color"
 )
@@ -47,13 +48,16 @@ func (c Canvas) createHeader() string {
 }
 
 func (c Canvas) createPPMPixelData() string {
-	var retval string
+	var retval strings.Builder
 	for i := range c.Height {
 		for j := range c.Width {
 			if j == 0 {
-				retval += fmt.Sprintf("%d %d %d", c.Pixels[i][j])
+				retval.WriteString(c.Pixels[i][j].ToString())
+			} else {
+				retval.WriteString(" " + c.Pixels[i][j].ToString())
 			}
 		}
+		retval.WriteString("\n")
 	}
-	return retval
+	return retval.String()
 }
