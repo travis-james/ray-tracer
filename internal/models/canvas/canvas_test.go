@@ -68,3 +68,26 @@ func TestCreatePPMPixelData(t *testing.T) {
 		t.Fatalf("got: %q\nexpected: %q", got, expected)
 	}
 }
+
+// no line in a PPM file should be more than 70 characters long.
+func TestCreatePPMPixelData_LengthLimit(t *testing.T) {
+	w, h := 5, 3
+	c := NewCanvas(w, h)
+	color := color.Color{Red: 1, Green: 0.8, Blue: 0.6}
+	for y := range h {
+		for x := range w {
+			c.WritePixel(x, y, color)
+		}
+	}
+
+	expected := `255 204 153 255 204 153 255 204 153 255 204 153 255 204 153 255 204
+153 255 204 153 255 204 153 255 204 153 255 204 153
+255 204 153 255 204 153 255 204 153 255 204 153 255 204 153 255 204
+153 255 204 153 255 204 153 255 204 153 255 204 153
+`
+
+	got := c.createPPMPixelData()
+	if got != expected {
+		t.Fatalf("got: %q\nexpected: %q", got, expected)
+	}
+}

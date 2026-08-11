@@ -8,6 +8,8 @@ import (
 	"github.com/travis-james/ray-tracer/internal/models/color"
 )
 
+const MAX_LINE_LENGTH = 70
+
 // Width is columns, number of pixels horizontally, x-axis.
 // Height is rows, number of pixels vertically, y-axis.
 // pixels[y][x]
@@ -49,15 +51,33 @@ func (c Canvas) createHeader() string {
 
 func (c Canvas) createPPMPixelData() string {
 	var retval strings.Builder
-	for i := range c.Height {
-		for j := range c.Width {
-			if j == 0 {
-				retval.WriteString(c.Pixels[i][j].ToString())
-			} else {
-				retval.WriteString(" " + c.Pixels[i][j].ToString())
+	currentLineLen := 0
+	for y := range c.Height {
+		for x := range c.Width {
+			pixelStr := c.Pixels[y][x].ToString()
+			pixelStrLen := len(pixelStr)
+			spaceLen := 0
+
+			if currentLineLen > 0 {
+				spaceLen++
 			}
+
+			if pixelStrLen+spaceLen+currentLineLen > 70 {
+				retval.WriteString("\n")
+				currentLineLen = 0
+				spaceLen = 0
+			}
+
+			if spaceLen > 0 {
+				retval.WriteString(" ")
+				currentLineLen++
+			}
+			retval.WriteString(pixelStr)
+			currentLineLen += pixelStrLen
 		}
-		retval.WriteString("\n")
+
 	}
+	retval.WriteString("\n")
+
 	return retval.String()
 }
