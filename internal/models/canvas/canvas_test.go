@@ -71,7 +71,7 @@ func TestCreatePPMPixelData(t *testing.T) {
 
 // no line in a PPM file should be more than 70 characters long.
 func TestCreatePPMPixelData_LengthLimit(t *testing.T) {
-	w, h := 5, 3
+	w, h := 10, 2
 	c := NewCanvas(w, h)
 	color := color.Color{Red: 1, Green: 0.8, Blue: 0.6}
 	for y := range h {
@@ -89,5 +89,37 @@ func TestCreatePPMPixelData_LengthLimit(t *testing.T) {
 	got := c.createPPMPixelData()
 	if got != expected {
 		t.Fatalf("got: %q\nexpected: %q", got, expected)
+	}
+}
+
+func TestRoundFloat(t *testing.T) {
+	tests := []struct {
+		name     string
+		value    float64
+		expected int
+	}{
+		{
+			name:     "clamp to zero",
+			value:    -0.5,
+			expected: 0,
+		},
+		{
+			name:     "clamp to 255",
+			value:    1.0,
+			expected: 255,
+		},
+		{
+			name:     "normal",
+			value:    0.5,
+			expected: 128,
+		},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			got := roundFloat(test.value)
+			if got != test.expected {
+				t.Fatalf("got: %d, expected: %d", got, test.expected)
+			}
+		})
 	}
 }
